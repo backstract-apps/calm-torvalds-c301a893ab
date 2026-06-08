@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: calm-torvalds-c301a893ab-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: calm-torvalds-c301a893ab
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

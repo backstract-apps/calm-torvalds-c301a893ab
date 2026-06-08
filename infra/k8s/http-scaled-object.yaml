@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: calm-torvalds-c301a893ab-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-2e5a6b-coll-a362005111cd44f796e14164a7a4bb83/ # e.g. /infallible-naveen-... calm-torvalds-c301a893ab/
+  scaleTargetRef:
+    name: calm-torvalds-c301a893ab-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: calm-torvalds-c301a893ab-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
